@@ -10,7 +10,7 @@ An [Agent Skill](https://skills.sh) that teaches Claude, Cursor, Antigravity, Wi
 
 Works with Claude Code, Cursor, Antigravity, Windsurf, Cline, Codex, and 70+ other agent runtimes via [skills.sh](https://skills.sh), and via [ClawHub](https://clawhub.ai) for OpenClaw/ClawdBot/Moltbot.
 
-**Metered API: 1 credit per successful request · 100 free credits on signup, no card · then from $5/month for 1,000 credits · Your agent can set it up for you**
+**Metered API: 1 credit per successful request · See [pricing](https://getyoutubetranscript.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-skills) for plans and credits · Your agent can set it up for you**
 
 ---
 
@@ -54,7 +54,7 @@ Then ask OpenCode for a YouTube transcript; on first use the skill walks you thr
 > Set everything up for me, including getting an API key.
 > ```
 >
-> The agent handles the rest — including signing you up for a free API key by email, no browser or dashboard visit needed.
+> The agent handles the rest — including signing you up for an API key by email, no browser or dashboard visit needed.
 
 ---
 
@@ -88,7 +88,7 @@ Just install and ask. No config, no code — talk to your agent in plain English
 
 Ask your agent for a transcript with no key configured, and it will:
 
-1. Tell you the cost (1 credit per successful request; 100 free credits for new accounts, then from $5/month for 1,000) and ask for the email you'd like to use.
+1. Tell you the cost (1 credit per successful request; plans and credits are on the [pricing page](https://getyoutubetranscript.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-skills)) and ask for the email you'd like to use.
 2. Send that email to `getyoutubetranscript.com`, which creates the account (or signs you in) and emails you a 6-digit code.
 3. Once you give it the code, it gets an API key, checks it, and saves it to `~/.config/getyoutubetranscript/api_key` (readable only by you). The key is never printed in the chat.
 
@@ -120,18 +120,10 @@ All of these are documented in [`SKILL.md`](skills/youtube-transcript/SKILL.md) 
 
 ## Pricing
 
-| Plan | Price | Credits | Rate Limit |
-|---|---|---|---|
-| **Free** | $0 | 100 credits on signup | 60 req/min |
-| **Monthly** | $5/month | 1,000 credits/month | 200 req/min |
-| **Annual** | $4.50/mo ($54/yr) | 1,000 credits/month | 300 req/min |
-| **Starter** | $19/month | 7,500 credits/month | 300 req/min |
-| **Pro** | $49/month | 25,000 credits/month | 400 req/min |
-| **Scale** | $99/month | 60,000 credits/month | 600 req/min |
+Plans, prices and credits are on the [pricing page](https://getyoutubetranscript.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-skills). Rate limits per plan are in the [API docs](https://getyoutubetranscript.com/docs?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-skills).
 
 - **1 credit = 1 successful request.** Failed calls are never charged.
 - `GET /credits` and `GET /transcript/jobs` are free; every other endpoint costs 1 credit per successful call, whatever the plan, except AI transcripts (3 credits per minute of video, rounded up, minimum 3; refunded automatically if generation fails).
-- Top-ups: $2.50 per 1,000 credits (Monthly), $1.50 per 1,000 (Annual, Starter, Pro and Scale).
 - [View pricing / manage billing →](https://getyoutubetranscript.com/dashboard?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-skills)
 
 ---
