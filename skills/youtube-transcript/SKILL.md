@@ -432,7 +432,8 @@ HTTP status:
 | 429 | `RATE_LIMITED` | Too many requests for the key's plan tier - back off, don't hammer it in a retry loop |
 | 429 | `TOO_MANY_JOBS` | 5 AI transcripts already in progress, or too many failed today - wait for one to finish |
 | 502 | `AI_FAILED` | The AI transcript could not be made; credits were refunded |
-| 503 | `UPSTREAM_UNAVAILABLE` / `UPSTREAM_TIMEOUT` | Transient upstream issue - safe to retry once after a short delay |
+| 503 | `UPSTREAM_UNAVAILABLE` | Temporary problem reaching YouTube - safe to retry after a short delay. Not charged |
+| 504 | `UPSTREAM_TIMEOUT` | YouTube took longer than 25 seconds to answer - safe to retry after a short delay. Not charged |
 
 Report the real `message` field to the user on any error rather than a generic
 "something went wrong" - it's written to be end-user-readable already.

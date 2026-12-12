@@ -141,7 +141,8 @@ Plans, prices and credits are on the [pricing page](https://getyoutubetranscript
 | `502 AI_FAILED` | The AI transcript could not be made | Credits were refunded; retry once later |
 | `404 LANGUAGE_NOT_AVAILABLE` | The video doesn't have a transcript in the language you asked for | Omit `language` to get whatever's available, or try a different one |
 | `429 RATE_LIMITED` | Too many requests for your plan tier | Back off — don't hammer it in a retry loop |
-| `503 UPSTREAM_UNAVAILABLE` / `UPSTREAM_TIMEOUT` | Transient upstream hiccup | Safe to retry once after a short delay |
+| `503 UPSTREAM_UNAVAILABLE` | Temporary problem reaching YouTube | Safe to retry after a short delay; not charged |
+| `504 UPSTREAM_TIMEOUT` | YouTube took longer than 25 seconds to answer | Safe to retry after a short delay; not charged |
 
 Two more things worth knowing:
 
