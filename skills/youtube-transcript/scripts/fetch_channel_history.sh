@@ -5,7 +5,7 @@
 #   YOUTUBE_TRANSCRIPT_API_KEY=sk_live_... ./fetch_channel_history.sh <@handle_or_url_or_id> [days]
 #
 # Prints JSON: data.tracking_since and data.points (date, subscribers, total_views, videos), oldest first.
-# An empty points list means the channel was not tracked before; this call starts tracking it.
+# For a channel not tracked before, this call records today's numbers as the first point and starts tracking it.
 set -euo pipefail
 
 CHANNEL="${1:?Usage: fetch_channel_history.sh <@handle_or_url_or_id> [days]}"

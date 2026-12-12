@@ -309,9 +309,9 @@ bundled `scripts/fetch_channel_about.sh <channel>` wraps this call.
 (1 credit per successful call; `days` 1-3650, default 365). `data.points` is one
 entry per UTC day, oldest first: `date`, `subscribers`, `total_views`, `videos`
 (each can be `null`). History only exists from the day the channel was first
-looked up on getyoutubetranscript.com, so a channel nobody asked about before
-returns an empty `points` list with `data.tracking_since: null`, and that call
-starts tracking it; tell the user to check back in a few days. The bundled
+looked up on getyoutubetranscript.com, so for a channel nobody asked about before
+that call records today's numbers as the first point and starts tracking it;
+tell the user to check back in a few days for a trend. The bundled
 `scripts/fetch_channel_history.sh <channel> [days]` wraps this call.
 
 **All of a channel's uploaded videos** - `GET
