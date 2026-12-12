@@ -6,7 +6,7 @@
 
 > Get YouTube transcripts, search videos, browse channels, and pull playlists — from any AI agent, with no dashboard visit required to get started.
 
-An [Agent Skill](https://skills.sh) that teaches Claude, Cursor, Antigravity, Windsurf, and any other Agent Skills-compatible tool how to fetch YouTube transcripts, search YouTube (videos or channels), resolve channel handles, browse a channel's uploads, Shorts, live streams, playlists and posts, search inside a channel, fetch a channel's banner, pull playlist contents, find related videos, read a video's estimated likes and dislikes, and get a video's details (views, likes, upload date, tags) and comments — all through the [getyoutubetranscript.com](https://getyoutubetranscript.com/?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-skills) public API.
+An [Agent Skill](https://skills.sh) that teaches Claude, Cursor, Antigravity, Windsurf, and any other Agent Skills-compatible tool how to fetch YouTube transcripts, search YouTube (videos or channels), resolve channel handles, browse a channel's uploads, Shorts, live streams, playlists and posts, search inside a channel, fetch a channel's banner, About panel (lifetime views, join date, country) and daily subscriber and view history, pull playlist contents, find related videos, read a video's estimated likes and dislikes, and get a video's details (views, likes, upload date, tags) and comments — all through the [getyoutubetranscript.com](https://getyoutubetranscript.com/?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-skills) public API.
 
 Works with Claude Code, Cursor, Antigravity, Windsurf, Cline, Codex, and 70+ other agent runtimes via [skills.sh](https://skills.sh), and via [ClawHub](https://clawhub.ai) for OpenClaw/ClawdBot/Moltbot.
 
@@ -73,6 +73,8 @@ Just install and ask. No config, no code — talk to your agent in plain English
 | **Get a channel's Shorts or live streams** | "Show @mkbhd's most popular Shorts" |
 | **Get a channel's playlists or posts** | "What playlists does @veritasium have?" |
 | **Get a channel's banner** | "Download the banner of @mkbhd" |
+| **Get a channel's lifetime stats** | "When did @mkbhd start, and how many total views does the channel have?" |
+| **Track channel growth** | "How have @mkbhd's subscribers and views changed over the last 30 days?" |
 | **Find related videos** | "What else should I watch after this video? [URL]" |
 | **Get estimated dislikes** | "How many dislikes does this video have? [URL]" |
 | **Get video stats** | "How many views and likes does this video have, and when was it uploaded? [URL]" |

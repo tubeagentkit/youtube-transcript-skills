@@ -1,6 +1,6 @@
 ---
 name: youtube-transcript
-description: Calls the getyoutubetranscript.com API, which is metered - 1 credit per successful request; a new account gets 100 free credits, then plans start at $5/month for 1,000 credits. Needs an API key; the skill can create the account in the conversation from the user's email and a 6-digit code. Use when the user wants a YouTube video's transcript fetched (including an AI speech-to-text transcript of a video with no captions, 3 credits per minute of video), wants to summarize/analyze/quote a YouTube video by its spoken content, wants to search YouTube (globally or a channel handle's videos), wants a channel handle resolved to its channel ID, wants the videos in a YouTube playlist, wants a channel's Shorts, live streams, playlists or community posts, wants the videos YouTube suggests next to a video, wants a video's estimated likes and dislikes, wants a video's details (views, likes, upload date, tags) or its comments, wants a channel's banner, or wants to check their remaining API credit balance.
+description: Calls the getyoutubetranscript.com API, which is metered - 1 credit per successful request; a new account gets 100 free credits, then plans start at $5/month for 1,000 credits. Needs an API key; the skill can create the account in the conversation from the user's email and a 6-digit code. Use when the user wants a YouTube video's transcript fetched (including an AI speech-to-text transcript of a video with no captions, 3 credits per minute of video), wants to summarize/analyze/quote a YouTube video by its spoken content, wants to search YouTube (globally or a channel handle's videos), wants a channel handle resolved to its channel ID, wants the videos in a YouTube playlist, wants a channel's Shorts, live streams, playlists or community posts, wants the videos YouTube suggests next to a video, wants a video's estimated likes and dislikes, wants a video's details (views, likes, upload date, tags) or its comments, wants a channel's banner, wants a channel's lifetime views, join date, country or exact video count, wants a channel's subscriber or view growth over time, or wants to check their remaining API credit balance.
 source: https://github.com/tubeagentkit/youtube-transcript-skills
 ---
 
@@ -296,6 +296,23 @@ instead of asking again. The bundled `scripts/resolve_channel.sh` wraps this cal
 plus the channel's 15 newest uploads under `videos_sections` - not the
 complete upload history. For that, use channel/videos below. The
 bundled `scripts/fetch_channel_latest.sh` wraps this call.
+
+**A channel's About panel** - `GET /channel/about?channel=@mkbhd` (1 credit per
+successful call). `data.total_views` is the exact lifetime view count,
+`data.videos` the exact number of videos, plus `data.subscribers`,
+`data.joined_date` (`YYYY-MM-DD`, as YouTube shows it in UTC, so it can be a
+day off from the viewer's local date), `data.joined_text`, `data.country` and
+`data.links` (`title`, `url`). A number is `null` when YouTube hides it. The
+bundled `scripts/fetch_channel_about.sh <channel>` wraps this call.
+
+**A channel's growth over time** - `GET /channel/history?channel=@mkbhd&days=90`
+(1 credit per successful call; `days` 1-3650, default 365). `data.points` is one
+entry per UTC day, oldest first: `date`, `subscribers`, `total_views`, `videos`
+(each can be `null`). History only exists from the day the channel was first
+looked up on getyoutubetranscript.com, so a channel nobody asked about before
+returns an empty `points` list with `data.tracking_since: null`, and that call
+starts tracking it; tell the user to check back in a few days. The bundled
+`scripts/fetch_channel_history.sh <channel> [days]` wraps this call.
 
 **All of a channel's uploaded videos** - `GET
 /channel/videos?channel=@mkbhd` (1 credit/page). Provide either `channel`
