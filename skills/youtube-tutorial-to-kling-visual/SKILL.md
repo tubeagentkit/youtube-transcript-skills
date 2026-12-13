@@ -99,13 +99,43 @@ show the final version again. Go on only after a clear yes.
 
 ### 5. Read Kling's live capabilities
 
-Call `who_am_i` on the `kling-ai` connection. Pick the tool for the format
-(`text_to_image` for a still, `text_to_video` for a clip) and a model that the
-response lists for that tool. Take the model ID, allowed resolutions,
-durations, aspect ratios, and required arguments from that response and the
-tool's `inputSchema`. Never use a model name or setting from memory. The
-Kling plugin's own `kling-ai` skill, if installed, covers the request format in
-detail; follow it for anything this skill does not spell out.
+Call `who_am_i` on the `kling-ai` connection (pass `tools` with the tool
+names you plan to use to keep the answer short). Pick the tool for the format
+and a model that the response lists for that tool:
+
+- still: `text_to_image`
+- clip from the approved still: `image_to_video`, with the still's Kling result
+  URL as the model's first-image input (Kling result URLs can be passed
+  directly, no re-upload)
+- clip from text only: `text_to_video`
+
+Take the model ID, allowed resolutions, durations, aspect ratios, and required
+arguments and inputs from that response. Never use a model name or setting
+from memory. The defaults can be the most expensive options (for example a
+2k image, a 1080p or 10-second clip, or audio switched on), so list the
+defaults in step 6 and let the creator pick a smaller resolution, a shorter
+duration, or audio off when they want a quick draft.
+
+The generation tools take `model`, then `arguments` as a list of name/value
+pairs where every value is a string, then `inputs` for media:
+
+```json
+{
+  "model": "<model from who_am_i>",
+  "arguments": [
+    {"name": "prompt", "value": "<approved brief>"},
+    {"name": "aspect_ratio", "value": "16:9"},
+    {"name": "imageCount", "value": "1"}
+  ],
+  "inputs": [{"name": "first_image", "inputType": "URL", "url": "<image URL>"}]
+}
+```
+
+Omit `inputs` when the model lists none. Argument and input names differ by
+model (`imageCount` vs `image_count`, `first_image` vs `image_1`), so copy them
+from `who_am_i`. The Kling plugin's own `kling-ai` skill, if installed, covers
+the request format in detail; follow it for anything this skill does not
+spell out.
 
 ### 6. Creator approves the settings
 
@@ -115,17 +145,24 @@ Call `query_membership_and_credits` and show:
 - the prompt (the approved brief, reworded only as needed for the model)
 - resolution, aspect ratio, and duration for a clip
 - number of outputs
-- the current credit balance, and the cost if the service gives one
+- the current credit balance
 
-Ask for explicit approval. If the balance is zero or negative, stop and point
+Kling does not quote the cost before you submit; the submit response reports
+`creditsConsumed`, so tell the creator the cost after the call. Ask for
+explicit approval. If the balance is zero or negative, stop and point
 the user to <https://kling.ai/> to recharge, then wait for them to ask you to
 continue.
 
 ### 7. Submit once and poll
 
-Call the chosen tool once with the approved settings. Save the returned
-`generationId`. Poll `query_tasks` with that `generationId` at the interval the
-provider allows until the task succeeds, fails, or is cancelled. Stop polling
+Call the chosen tool once with the approved settings. It answers at once with
+a `generationId`, a status (usually `QUEUING`) and `creditsConsumed`. Save the
+`generationId`. Poll `query_tasks` with `{"generationId": "..."}` about every
+20 seconds until `status` is `COMPLETED` or a failure, then stop. A task can
+sit in `QUEUING` for several minutes before it runs, so keep the creator
+posted rather than treating a long queue as a failure. On an error, relay
+Kling's message as given (content block, insufficient credits, parameter
+error) and ask the creator what to change. Stop polling
 on a repeated error or rate limit, and report the `generationId` with the last
 known status.
 
@@ -135,10 +172,11 @@ list in their Kling account.
 
 ### 8. Save the result
 
-When the task succeeds, give the user the media link(s) from `works[]` and
-offer to download them into the current folder with a name like
-`<video-id>-<concept-slug>.<ext>`. Signed links can expire, so download
-promptly and do not treat a link as permanent. Also save the approved brief
+When the task is `COMPLETED`, each item in `works[]` has a `url` (with the
+Kling logo) and a `urlWithoutWatermark`. Give the user the link(s) and offer
+to download them into the current folder with a name like
+`<video-id>-<concept-slug>.<ext>`. The links expire after 24 hours, so
+download promptly and do not treat a link as permanent. Also save the approved brief
 next to the file as `<video-id>-<concept-slug>.brief.txt`, so the creator can
 reuse or adjust it later.
 
