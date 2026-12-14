@@ -28,6 +28,16 @@ npx clawhub@latest install tubeagentkit/youtube-transcript
 
 **Agensi marketplace:** also listed at [agensi.io](https://www.agensi.io/skills/youtube-transcript-transcripts-search-channel-data) (free).
 
+### Joint skill with Kling AI
+
+[youtube-tutorial-to-kling-visual](./skills/youtube-tutorial-to-kling-visual/SKILL.md) turns a concept from your own YouTube tutorial into an original image or short explainer clip. The transcript stays on our side; only the brief you approve is sent to Kling.
+
+```bash
+npx skills add tubeagentkit/youtube-transcript-skills --skill youtube-tutorial-to-kling-visual
+```
+
+It needs the Kling AI Global plugin: setup guide at [kling.ai/app/mcp/guide](https://kling.ai/app/mcp/guide), plugin and skills at [klingai-tech/claude-plugin](https://github.com/klingai-tech/claude-plugin).
+
 **Manual (git clone):**
 
 ```bash
