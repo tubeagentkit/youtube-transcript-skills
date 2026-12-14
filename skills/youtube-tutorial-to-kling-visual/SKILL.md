@@ -157,8 +157,11 @@ continue.
 
 Call the chosen tool once with the approved settings. It answers at once with
 a `generationId`, a status (usually `QUEUING`) and `creditsConsumed`. Save the
-`generationId`. Poll `query_tasks` with `{"generationId": "..."}` about every
-20 seconds until `status` is `COMPLETED` or a failure, then stop. A task can
+`generationId`. If the client already shows a Kling task card that refreshes
+the status by itself, do not poll; wait for the card to finish. Otherwise
+poll `query_tasks` with `{"generationId": "..."}` about every 20 seconds
+until `status` is `COMPLETED` or a failure, then stop. Never submit again
+to check on a task. A task can
 sit in `QUEUING` for several minutes before it runs, so keep the creator
 posted rather than treating a long queue as a failure. On an error, relay
 Kling's message as given (content block, insufficient credits, parameter
@@ -172,11 +175,12 @@ list in their Kling account.
 
 ### 8. Save the result
 
-When the task is `COMPLETED`, each item in `works[]` has a `url` (with the
-Kling logo) and a `urlWithoutWatermark`. Give the user the link(s) and offer
-to download them into the current folder with a name like
-`<video-id>-<concept-slug>.<ext>`. The links expire after 24 hours, so
-download promptly and do not treat a link as permanent. Also save the approved brief
+When the task is `COMPLETED`, show only the result links that `query_tasks`
+returned for this task in the user's account. Which links appear depends on
+the account, so do not promise a particular kind. Offer to download them into
+the current folder with a name like `<video-id>-<concept-slug>.<ext>`. Treat
+every link as temporary: download promptly and do not store or share a link
+as if it were permanent. Also save the approved brief
 next to the file as `<video-id>-<concept-slug>.brief.txt`, so the creator can
 reuse or adjust it later.
 
