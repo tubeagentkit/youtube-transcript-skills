@@ -20,11 +20,13 @@ Works with Claude Code, Cursor, Antigravity, Windsurf, Cline, Codex, and 70+ oth
 npx skills add tubeagentkit/youtube-transcript-skills --skill youtube-transcript
 ```
 
-**ClawHub (OpenClaw/ClawdBot/Moltbot):**
+**OpenClaw (from [ClawHub](https://clawhub.ai/tubeagentkit/skills/youtube-transcript)):**
 
 ```bash
-npx clawhub@latest install tubeagentkit/youtube-transcript
+openclaw skills install @tubeagentkit/youtube-transcript
 ```
+
+Older setups (ClawdBot/Moltbot) can use the ClawHub CLI instead: `npx clawhub@latest install tubeagentkit/youtube-transcript`.
 
 **Agensi marketplace:** also listed at [agensi.io](https://www.agensi.io/skills/youtube-transcript-transcripts-search-channel-data) (free).
 
