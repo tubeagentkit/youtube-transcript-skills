@@ -1,14 +1,18 @@
 #!/bin/bash
 # Step 2 of API key setup: gets the API key and saves it without ever printing
 # it. Two ways in:
-#   - with <email> <code>: exchanges the 6-digit code that request_code.sh had
-#     emailed for an API key (creates the account if it is new);
+#   - with <email> and the 6-digit code that request_code.sh had emailed:
+#     exchanges it for an API key (creates the account if it is new). Pass the
+#     code on standard input so it does not appear in the process list; it
+#     expires 10 minutes after it was sent. <email> <code> as two arguments
+#     still works;
 #   - with no email/code: reads a key the user created at
 #     https://getyoutubetranscript.com/dashboard and pasted, from standard input
 #     (so it is not a command-line argument).
 # The key is checked against the free /credits endpoint, then written to
 # ~/.config/getyoutubetranscript/api_key (mode 600), which every script in
-# scripts/ reads.
+# scripts/ reads. If that file already holds a different key, the old one is
+# kept as api_key.previous (mode 600) and the script says so.
 #
 # Only with --profile (pass it only after the user has explicitly agreed), one
 # line is appended to the shell profile (~/.zshrc, ~/.bashrc or ~/.profile):
@@ -19,6 +23,7 @@
 # account's display name when the account has none yet.
 #
 # Usage:
+#   printf '%s' "<6-digit-code>" | ./save_key.sh <email> [--name "<name>"] [--profile]
 #   ./save_key.sh <email> <6-digit-code> [--name "<name>"] [--profile]
 #   printf '%s' "<api key>" | ./save_key.sh [--profile]
 #   ./save_key.sh --profile     (adds the profile line for the key already saved)
@@ -37,19 +42,26 @@ while [ "$#" -gt 0 ]; do
     shift
 done
 
-# JSON string escaping for values we didn't choose (the email and the optional name).
-json_escape() {
-    printf '%s' "$1" | tr '\000-\037' ' ' | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g'
-}
+. "$(dirname "$0")/lib/json.sh"
 
 API_BASE="https://getyoutubetranscript.com/api/v1"
 KEY_FILE="$HOME/.config/getyoutubetranscript/api_key"
 USER_AGENT="User-Agent: youtube-transcript-skill/1.2"
 
-if [ "${#ARGS[@]}" -ge 2 ]; then
+if [ "${#ARGS[@]}" -ge 1 ]; then
+    if [ "${#ARGS[@]}" -ge 2 ]; then
+        CODE="${ARGS[1]}"
+    else
+        CODE=""
+        [ -t 0 ] || CODE="$(tr -d '[:space:]')"
+        if [ -z "$CODE" ]; then
+            echo "Error: pass the 6-digit code on standard input: printf '%s' CODE | save_key.sh <email>" >&2
+            exit 1
+        fi
+    fi
     RESPONSE="$(curl -s -X POST "${API_BASE}/signup/verify" \
         -H "Content-Type: application/json" -H "$USER_AGENT" \
-        --data "$(printf '{"email": "%s", "otp": "%s", "name": "%s"}' "$(json_escape "${ARGS[0]}")" "$(json_escape "${ARGS[1]}")" "$(json_escape "$NAME")")")"
+        --data "$(printf '{"email": "%s", "otp": "%s", "name": "%s"}' "$(json_escape "${ARGS[0]}")" "$(json_escape "$CODE")" "$(json_escape "$NAME")")")"
     KEY="$(printf '%s' "$RESPONSE" | sed -n 's/.*"api_key" *: *"\(sk_live_[A-Za-z0-9_-]*\)".*/\1/p')"
     if [ -z "$KEY" ]; then
         # No key in the response, so it is safe to show: it is the server's error.
@@ -84,6 +96,10 @@ esac
 
 mkdir -p "$(dirname "$KEY_FILE")"
 chmod 700 "$(dirname "$KEY_FILE")"
+if [ -r "$KEY_FILE" ] && [ "$(tr -d '[:space:]' < "$KEY_FILE")" != "$KEY" ]; then
+    (umask 077 && cp "$KEY_FILE" "${KEY_FILE}.previous")
+    echo "Kept the key that was saved before as ${KEY_FILE}.previous."
+fi
 (umask 077 && printf '%s\n' "$KEY" > "$KEY_FILE")
 echo "Saved the API key to ${KEY_FILE} (readable only by you)."
 
