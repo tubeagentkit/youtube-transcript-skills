@@ -12,6 +12,5 @@ CHANNEL="${1:?Usage: fetch_channel_about.sh <@handle_or_url_or_id>}"
 
 source "$(dirname "$0")/lib/key.sh"
 
-curl -s -G "${API_BASE}/channel/about" \
-    --data-urlencode "channel=${CHANNEL}" \
-    -H "Authorization: Bearer ${YOUTUBE_TRANSCRIPT_API_KEY}"
+api_curl -s -G "${API_BASE}/channel/about" \
+    --data-urlencode "channel=${CHANNEL}"

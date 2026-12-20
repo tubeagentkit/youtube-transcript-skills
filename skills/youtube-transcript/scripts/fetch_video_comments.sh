@@ -21,5 +21,4 @@ if [ -n "$CONTINUATION" ]; then
     query+=(--data-urlencode "continuation=${CONTINUATION}")
 fi
 
-curl -s -G "${API_BASE}/video/comments" "${query[@]}" \
-    -H "Authorization: Bearer ${YOUTUBE_TRANSCRIPT_API_KEY}"
+api_curl -s -G "${API_BASE}/video/comments" "${query[@]}"

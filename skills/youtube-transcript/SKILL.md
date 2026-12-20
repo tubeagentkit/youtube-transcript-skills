@@ -26,8 +26,9 @@ and only with the user's go-ahead, that includes sending the email address the
 user gives you to `/signup` (which emails them a code). They install nothing
 and run no other commands. Local writes, during setup only:
 `scripts/save_key.sh` saves the API key to
-`~/.config/getyoutubetranscript/api_key` (mode 600; a different key already
-there is kept as `api_key.previous`), and only if the user
+`~/.config/getyoutubetranscript/api_key` (mode 600, set explicitly; a
+different key already there is kept as `api_key.previous`, also mode 600), and
+only if the user
 explicitly agrees and you pass `--profile`, it appends one line to their shell
 profile (shown in step 5 below).
 
@@ -92,15 +93,19 @@ it never appears in your output or the chat.
    printf '%s' "123456" | scripts/save_key.sh "the_user_email" --name "Their Name"
    ```
 
-   The code goes in on standard input so it does not show up in the process
-   list. It verifies the code, checks the key, writes it to
-   `~/.config/getyoutubetranscript/api_key` (readable only by the user) and
-   prints the credit balance. If that file already held a different key, the
-   old one is kept as `api_key.previous` and the script says so: tell the
-   user. Tell the user where the key was saved. Every
-   script reads that file, so nothing else is needed. A wrong or expired code
-   exits with the server's message (e.g. `"Invalid OTP"`): relay it and ask
-   for the code again, or run step 2 again for a new one. Don't guess codes.
+   The code is only accepted on standard input. The scripts never put the
+   code or the key on a command line (their own or curl's: request bodies
+   reach curl through `--data @-`, the Authorization header through
+   `--config -`), so neither shows up in the process list. The script
+   verifies the code, checks the key, writes it to
+   `~/.config/getyoutubetranscript/api_key` with mode 600 set explicitly
+   (readable only by the user) and prints the credit balance. If that file
+   already held a different key, the old one is kept as `api_key.previous`
+   (also mode 600) and the script says so: tell the user. Tell the user where
+   the key was saved. Every script reads that file, so nothing else is
+   needed. A wrong or expired code exits with the server's error code and
+   message only (e.g. `INVALID_OTP: ...`): relay it and ask for the code
+   again, or run step 2 again for a new one. Don't guess codes.
 
 4. **If they already have a key**, or can't get the code (no access to that
    inbox, the email never arrives, a work address that blocks it): point them

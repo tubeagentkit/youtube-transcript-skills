@@ -13,7 +13,6 @@ DAYS="${2:-365}"
 
 source "$(dirname "$0")/lib/key.sh"
 
-curl -s -G "${API_BASE}/channel/history" \
+api_curl -s -G "${API_BASE}/channel/history" \
     --data-urlencode "channel=${CHANNEL}" \
-    --data-urlencode "days=${DAYS}" \
-    -H "Authorization: Bearer ${YOUTUBE_TRANSCRIPT_API_KEY}"
+    --data-urlencode "days=${DAYS}"

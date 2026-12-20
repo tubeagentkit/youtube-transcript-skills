@@ -23,12 +23,10 @@ fi
 source "$(dirname "$0")/lib/key.sh"
 
 if [ -n "$PAGE_CURSOR" ]; then
-    curl -s -G "${API_BASE}/search" \
-        --data-urlencode "page_token=${PAGE_CURSOR}" \
-        -H "Authorization: Bearer ${YOUTUBE_TRANSCRIPT_API_KEY}"
+    api_curl -s -G "${API_BASE}/search" \
+        --data-urlencode "page_token=${PAGE_CURSOR}"
 else
-    curl -s -G "${API_BASE}/search" \
+    api_curl -s -G "${API_BASE}/search" \
         --data-urlencode "q=${QUERY}" \
-        --data-urlencode "type=${TYPE}" \
-        -H "Authorization: Bearer ${YOUTUBE_TRANSCRIPT_API_KEY}"
+        --data-urlencode "type=${TYPE}"
 fi

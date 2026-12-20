@@ -8,5 +8,4 @@ set -euo pipefail
 
 source "$(dirname "$0")/lib/key.sh"
 
-curl -s "${API_BASE}/credits" \
-    -H "Authorization: Bearer ${YOUTUBE_TRANSCRIPT_API_KEY}"
+api_curl -s "${API_BASE}/credits"

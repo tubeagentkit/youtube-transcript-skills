@@ -37,11 +37,10 @@ if [ -n "$TRANSLATE" ]; then OPTIONAL_ARGS+=(--data-urlencode "translate=${TRANS
 if [ -n "$MODE" ]; then OPTIONAL_ARGS+=(--data-urlencode "mode=${MODE}"); fi
 
 # Body and HTTP status, split on the last line that curl's -w adds.
-RESPONSE="$(curl -s -w '\n%{http_code}' -G "${API_BASE}/transcript" \
+RESPONSE="$(api_curl -s -w '\n%{http_code}' -G "${API_BASE}/transcript" \
     --data-urlencode "v=${VIDEO}" \
     --data-urlencode "timestamps=${TIMESTAMPS}" \
-    ${OPTIONAL_ARGS[@]+"${OPTIONAL_ARGS[@]}"} \
-    -H "Authorization: Bearer ${YOUTUBE_TRANSCRIPT_API_KEY}")"
+    ${OPTIONAL_ARGS[@]+"${OPTIONAL_ARGS[@]}"})"
 
 # 202 = the AI transcript is still being made: poll its job (free) until it answers.
 for _ in $(seq 1 60); do
@@ -49,10 +48,9 @@ for _ in $(seq 1 60); do
     JOB_ID="$(printf '%s' "${RESPONSE%$'\n'*}" | sed -n 's/.*"job_id": *"\([0-9a-fA-F-]*\)".*/\1/p')"
     [ -n "$JOB_ID" ] || break
     sleep 5
-    RESPONSE="$(curl -s -w '\n%{http_code}' -G "${API_BASE}/transcript/jobs" \
+    RESPONSE="$(api_curl -s -w '\n%{http_code}' -G "${API_BASE}/transcript/jobs" \
         --data-urlencode "id=${JOB_ID}" \
-        --data-urlencode "timestamps=${TIMESTAMPS}" \
-        -H "Authorization: Bearer ${YOUTUBE_TRANSCRIPT_API_KEY}")"
+        --data-urlencode "timestamps=${TIMESTAMPS}")"
 done
 
 if [ "${RESPONSE##*$'\n'}" = "202" ]; then

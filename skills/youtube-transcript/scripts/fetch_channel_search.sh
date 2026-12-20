@@ -21,12 +21,10 @@ fi
 source "$(dirname "$0")/lib/key.sh"
 
 if [ -n "$CONTINUATION" ]; then
-    curl -s -G "${API_BASE}/channel/search" \
-        --data-urlencode "continuation=${CONTINUATION}" \
-        -H "Authorization: Bearer ${YOUTUBE_TRANSCRIPT_API_KEY}"
+    api_curl -s -G "${API_BASE}/channel/search" \
+        --data-urlencode "continuation=${CONTINUATION}"
 else
-    curl -s -G "${API_BASE}/channel/search" \
+    api_curl -s -G "${API_BASE}/channel/search" \
         --data-urlencode "channel=${CHANNEL}" \
-        --data-urlencode "q=${QUERY}" \
-        -H "Authorization: Bearer ${YOUTUBE_TRANSCRIPT_API_KEY}"
+        --data-urlencode "q=${QUERY}"
 fi
