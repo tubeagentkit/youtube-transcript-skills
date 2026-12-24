@@ -6,7 +6,17 @@
 
 > Get YouTube transcripts, search videos, browse channels, and pull playlists — from any AI agent, with no dashboard visit required to get started.
 
-An [Agent Skill](https://skills.sh) that teaches Claude, Cursor, Antigravity, Windsurf, and any other Agent Skills-compatible tool how to fetch YouTube transcripts, search YouTube (videos or channels), resolve channel handles, browse a channel's uploads, Shorts, live streams, playlists and posts, search inside a channel, fetch a channel's banner, About panel (lifetime views, join date, country) and daily subscriber and view history, pull playlist contents, find related videos, read a video's estimated likes and dislikes, and get a video's details (views, likes, upload date, tags) and comments — all through the [getyoutubetranscript.com](https://getyoutubetranscript.com/?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-skills) public API.
+An [Agent Skill](https://skills.sh) that lets your AI agent read YouTube. Paste a video link and ask for a summary, a quote, or the moment something is said. Or have it search YouTube, browse a channel, or work through a whole playlist.
+
+```text
+You:    What is this video about? https://www.youtube.com/watch?v=jNQXAC9IVRw
+
+Your agent fetches the transcript and answers from it:
+        "All right, so here we are, in front of the elephants the cool thing about
+        these guys is that they have really... really really long trunks and that's cool ..."
+```
+
+It fetches transcripts in any caption language, with timestamps when you need them, and also reads comments, video details, channel stats and playlists. Everything it can do is [listed below](#what-you-can-do). The data comes from the [getyoutubetranscript.com](https://getyoutubetranscript.com/?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-skills) public API.
 
 Works with Claude Code, Cursor, Antigravity, Windsurf, Cline, Codex, and 70+ other agent runtimes via [skills.sh](https://skills.sh), and via [ClawHub](https://clawhub.ai) for OpenClaw/ClawdBot/Moltbot.
 
@@ -29,16 +39,6 @@ openclaw skills install @tubeagentkit/youtube-transcript
 Older setups (ClawdBot/Moltbot) can use the ClawHub CLI instead: `npx clawhub@latest install tubeagentkit/youtube-transcript`.
 
 **Agensi marketplace:** also listed at [agensi.io](https://www.agensi.io/skills/youtube-transcript-transcripts-search-channel-data) (free).
-
-### Joint skill with Kling AI
-
-[youtube-tutorial-to-kling-visual](./skills/youtube-tutorial-to-kling-visual/SKILL.md) turns a concept from your own YouTube tutorial into an original image or short explainer clip. The transcript stays on our side; only the brief you approve is sent to Kling.
-
-```bash
-npx skills add tubeagentkit/youtube-transcript-skills --skill youtube-tutorial-to-kling-visual
-```
-
-It needs the Kling AI Global plugin: setup guide at [kling.ai/app/mcp/guide](https://kling.ai/app/mcp/guide), plugin and skills at [klingai-tech/claude-plugin](https://github.com/klingai-tech/claude-plugin).
 
 **Manual (git clone):**
 
@@ -67,6 +67,18 @@ Then ask OpenCode for a YouTube transcript; on first use the skill walks you thr
 > ```
 >
 > The agent handles the rest — including signing you up for an API key by email, no browser or dashboard visit needed.
+
+---
+
+## Joint skill with Kling AI
+
+[youtube-tutorial-to-kling-visual](./skills/youtube-tutorial-to-kling-visual/SKILL.md) turns a concept from your own YouTube tutorial into an original image or short explainer clip. The transcript stays on our side; only the brief you approve is sent to Kling.
+
+```bash
+npx skills add tubeagentkit/youtube-transcript-skills --skill youtube-tutorial-to-kling-visual
+```
+
+It needs the Kling AI Global plugin: setup guide at [kling.ai/app/mcp/guide](https://kling.ai/app/mcp/guide), plugin and skills at [klingai-tech/claude-plugin](https://github.com/klingai-tech/claude-plugin).
 
 ---
 
