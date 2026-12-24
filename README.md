@@ -184,6 +184,14 @@ Yes — see [tubeagentkit/youtube-mcp](https://github.com/tubeagentkit/youtube-m
 
 Building an app instead of an agent skill? The exact same backend is a plain JSON REST API — see [`SKILL.md`](skills/youtube-transcript/SKILL.md) for the full endpoint reference, or the [dashboard](https://getyoutubetranscript.com/dashboard?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-skills) to get a key directly.
 
+## Without an agent
+
+The same transcripts are available in the browser:
+
+- [YouTube Shorts transcript](https://getyoutubetranscript.com/youtube-shorts-transcript): paste a Shorts link, get the text
+- [YouTube transcript search](https://getyoutubetranscript.com/youtube-transcript-search): find where a word is said in a video
+- [YouTube to notes](https://getyoutubetranscript.com/youtube-to-notes): study notes with a timestamped section per topic
+
 ## Disclosure
 
 getyoutubetranscript.com is an independent product and is not affiliated with or endorsed by YouTube or Google.
