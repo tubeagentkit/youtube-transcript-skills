@@ -185,8 +185,8 @@ curl -s "https://getyoutubetranscript.com/api/v1/transcript?v=<VIDEO_ID_OR_URL>&
   otherwise - the example above uses `en` for illustration, not because
   English should be forced. If the user asks for a specific language, pass
   that instead of the default. Don't guess which languages exist: check with
-  `GET /transcript/languages` (below, 1 credit) when it matters, or use the
-  response's own error if a requested language isn't available.
+  `GET /transcript/languages` (below, 1 credit) when it matters, or
+  compare `language_code` with `requested_language` in the response.
 - `timestamps=true` is optional: add it when the user wants timestamps, wants
   to find or quote where something is said, or wants chapters or a timeline.
   The response then also has `segments` (see below). Leave it off otherwise;
