@@ -435,7 +435,7 @@ HTTP status:
 | 402 | `PAYMENT_REQUIRED` | Out of credits - direct the user to the dashboard, don't retry. `GET /credits` confirms the balance without spending anything |
 | 402 | `PAYMENT_REQUIRED` (AI transcript) | The balance can't cover the AI transcript; `credits_required` says how many it needs |
 | 404 | `VIDEO_UNAVAILABLE` / `TRANSCRIPT_NOT_FOUND` / `TRANSCRIPT_DISABLED` | Video/resource doesn't exist, or has no transcript. `VIDEO_UNAVAILABLE` may add `reason`: `private`, `age_restricted`, `members_only` or `removed` |
-| 404 | `LANGUAGE_NOT_AVAILABLE` | The requested `language` isn't available for this video |
+| 404 | `LANGUAGE_NOT_AVAILABLE` | Rare: usually a missing `language` returns the track the video has, so compare `language_code` with `requested_language` |
 | 404 | `JOB_NOT_FOUND` | No AI transcript job with this id for this key's account |
 | 422 | `LIVE_STREAM` / `TOO_LONG` / `AUDIO_UNAVAILABLE` | AI transcript refused: live or upcoming stream, over 4 hours, or the audio can't be read. Not charged |
 | 429 | `RATE_LIMITED` | Too many requests for the key's plan tier - back off, don't hammer it in a retry loop |
