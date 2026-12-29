@@ -67,7 +67,7 @@ On claude.ai or Claude Desktop, a connector gives you the same YouTube tools wit
 2. Paste `https://getyoutubetranscript.com/api/mcp` and click **Continue**.
 3. Choose **OAuth**, click **Add**, and sign in when asked.
 
-Then paste a video link and ask about it. [Guide with example questions](https://getyoutubetranscript.com/integrations/claude?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-skills). ChatGPT can [connect it too](https://getyoutubetranscript.com/integrations/chatgpt?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-skills): OpenAI documents it for Business, Enterprise and Edu, and on 30 December 2026 a Free account showed the option too.
+Then paste a video link and ask about it. [Guide with example questions](https://getyoutubetranscript.com/integrations/claude?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-skills). ChatGPT can [connect it too](https://getyoutubetranscript.com/integrations/chatgpt?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-skills): OpenAI's [pricing page](https://chatgpt.com/pricing/) includes creating plugins on every paid plan it lists, not on Free (read 30 December 2026).
 
 ### Let your agent install the skill
 
