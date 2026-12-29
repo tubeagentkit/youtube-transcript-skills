@@ -163,7 +163,7 @@ Plans, prices and credits are on the [pricing page](https://getyoutubetranscript
 | `404 VIDEO_UNAVAILABLE` / `TRANSCRIPT_NOT_FOUND` / `TRANSCRIPT_DISABLED` | Video doesn't exist, is private, or has no captions | Confirm the video plays in a real browser first. For a video with no captions, ask again with `mode=auto` for an AI transcript |
 | `422 LIVE_STREAM` / `TOO_LONG` / `AUDIO_UNAVAILABLE` | AI transcript refused: a live or upcoming stream, over 4 hours, or the audio can't be read | Not charged; nothing to retry |
 | `502 AI_FAILED` | The AI transcript could not be made | Credits were refunded; retry once later |
-| `404 LANGUAGE_NOT_AVAILABLE` | The video doesn't have a transcript in the language you asked for | Omit `language` to get whatever's available, or try a different one |
+| `404 LANGUAGE_NOT_AVAILABLE` | Rare: usually you get the track the video has instead, and `language_code` shows which one | Compare `language_code` with `requested_language`, or omit `language` |
 | `429 RATE_LIMITED` | Too many requests for your plan tier | Back off — don't hammer it in a retry loop |
 | `429 UPSTREAM_RATE_LIMITED` | Temporary capacity limit on our side, not your plan's limit | Retry with back-off (no `Retry-After` header); not charged |
 | `503 UPSTREAM_UNAVAILABLE` | Temporary problem reaching YouTube | Safe to retry after a short delay; not charged |
