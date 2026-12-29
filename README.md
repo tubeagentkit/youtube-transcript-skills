@@ -20,6 +20,8 @@ It fetches transcripts in any caption language, with timestamps when you need th
 
 Works with Claude Code, Cursor, Antigravity, Windsurf, Cline, Codex, and 70+ other agent runtimes via [skills.sh](https://skills.sh), and via [ClawHub](https://clawhub.ai) for OpenClaw/ClawdBot/Moltbot.
 
+**Using the Claude app, not a coding agent?** You don't need this skill: [add our connector and sign in](#claude-app-nothing-to-install).
+
 **Metered API: 1 credit per successful request · See [pricing](https://getyoutubetranscript.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-skills) for plans and credits · Your agent can set it up for you**
 
 ---
@@ -57,7 +59,19 @@ cp -r youtube-transcript-skills/skills/youtube-transcript ~/.config/opencode/ski
 
 Then ask OpenCode for a YouTube transcript; on first use the skill walks you through getting an API key. (OpenCode also reads `~/.claude/skills`, so the Claude install above works for it too.)
 
-> **Not a developer?** Paste this into Claude, Cursor, or any AI agent that supports Agent Skills:
+### Claude app: nothing to install
+
+On claude.ai or Claude Desktop, a connector gives you the same YouTube tools without a terminal or an API key:
+
+1. In Claude, open **Customize > Connectors**, click **+ Add**, then **Add custom connector**.
+2. Paste `https://getyoutubetranscript.com/api/mcp` and click **Continue**.
+3. Choose **OAuth**, click **Add**, and sign in when asked.
+
+Then paste a video link and ask about it. [Guide with example questions](https://getyoutubetranscript.com/integrations/claude?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-skills). ChatGPT Business, Enterprise and Edu workspaces can [connect it too](https://getyoutubetranscript.com/integrations/chatgpt?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-skills).
+
+### Let your agent install the skill
+
+> Paste this into Claude Code, Cursor, or any AI agent that supports Agent Skills:
 >
 > ```
 > Install the youtube-transcript skill from this GitHub repo:
