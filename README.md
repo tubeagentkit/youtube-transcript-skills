@@ -174,7 +174,7 @@ Plans, prices and credits are on the [pricing page](https://getyoutubetranscript
 |---|---|---|
 | `401 MISSING_API_KEY` / `INVALID_API_KEY` | No key sent, or it's wrong/revoked | Confirm `YOUTUBE_TRANSCRIPT_API_KEY` is actually set in your agent's environment, and that it starts with `sk_live_` |
 | `402 PAYMENT_REQUIRED` | Out of credits | Top up or upgrade at the [dashboard](https://getyoutubetranscript.com/dashboard?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-skills) — don't retry the same call |
-| `404 VIDEO_UNAVAILABLE` / `TRANSCRIPT_NOT_FOUND` / `TRANSCRIPT_DISABLED` | Video doesn't exist, is private, or has no captions | Confirm the video plays in a real browser first. For a video with no captions, ask again with `mode=auto` for an AI transcript |
+| `404 VIDEO_UNAVAILABLE` / `TRANSCRIPT_NOT_FOUND` / `TRANSCRIPT_DISABLED` | Video doesn't exist, is private, or has no captions | Confirm the video plays in a real browser first. For a video with no captions, ask again with `mode=auto` for an AI transcript. If the answer has `reason` `live_now` or `upcoming`, the stream has not ended: try again after it has |
 | `422 LIVE_STREAM` / `TOO_LONG` / `AUDIO_UNAVAILABLE` | AI transcript refused: a live or upcoming stream, over 4 hours, or the audio can't be read | Not charged; nothing to retry |
 | `502 AI_FAILED` | The AI transcript could not be made | Credits were refunded; retry once later |
 | `404 LANGUAGE_NOT_AVAILABLE` | Rare: usually you get the track the video has instead, and `language_code` shows which one | Compare `language_code` with `requested_language`, or omit `language` |
