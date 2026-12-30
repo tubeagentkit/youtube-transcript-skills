@@ -64,8 +64,8 @@ Then ask OpenCode for a YouTube transcript; on first use the skill walks you thr
 On claude.ai or Claude Desktop, a connector gives you the same YouTube tools without a terminal or an API key:
 
 1. In Claude, open **Customize > Connectors**, click **+ Add**, then **Add custom connector**.
-2. Paste `https://getyoutubetranscript.com/api/mcp` and click **Continue**.
-3. Choose **OAuth**, click **Add**, and sign in when asked.
+2. Paste `https://getyoutubetranscript.com/api/mcp?signin=1` and click **Continue**. The `?signin=1` at the end makes Claude ask you to sign in.
+3. Claude shows **OAuth** as the sign-in method. Click **Add**, sign in, and click **Allow**.
 
 Then paste a video link and ask about it. [Guide with example questions](https://getyoutubetranscript.com/integrations/claude?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-skills). ChatGPT can [connect it too](https://getyoutubetranscript.com/integrations/chatgpt?utm_source=github&utm_medium=readme&utm_campaign=youtube-transcript-skills): OpenAI's [pricing page](https://chatgpt.com/pricing/) includes creating plugins on every paid plan it lists, not on Free (read 30 December 2026).
 
