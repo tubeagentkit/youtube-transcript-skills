@@ -1,0 +1,10 @@
+{
+  "name": "youtube-transcript",
+  "version": "1.3.2",
+  "description": "YouTube transcripts for Antigravity: captions with timestamps, AI transcripts for videos without captions, video search, channels and playlists. A skill that calls the GetYouTubeTranscript API with curl. Needs an API key; the skill can set one up in the chat.",
+  "author": { "name": "GetYouTubeTranscript", "url": "https://getyoutubetranscript.com" },
+  "homepage": "https://getyoutubetranscript.com/skills",
+  "repository": "https://github.com/tubeagentkit/youtube-transcript-skills",
+  "logo": "assets/logo.png",
+  "license": "MIT"
+}

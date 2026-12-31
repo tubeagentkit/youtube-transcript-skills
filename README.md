@@ -50,6 +50,14 @@ gemini extensions install https://github.com/tubeagentkit/youtube-transcript-ski
 
 This also installs the [Kling AI skill](#joint-skill-with-kling-ai). To sign in through your browser instead of using an API key, install our [MCP extension](https://github.com/tubeagentkit/youtube-mcp#quick-install). Pick one of the two.
 
+**Google Antigravity (as a plugin):**
+
+```bash
+agy plugin install https://github.com/tubeagentkit/youtube-transcript-skills
+```
+
+This also installs the [Kling AI skill](#joint-skill-with-kling-ai).
+
 **Manual (git clone):**
 
 ```bash

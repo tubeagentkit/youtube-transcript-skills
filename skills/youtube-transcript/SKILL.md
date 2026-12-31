@@ -294,9 +294,8 @@ scripts/fetch_transcript.sh "<VIDEO>" "" plain "" auto
 Same base URL, auth, and error shape as above.
 
 **Search YouTube** - `GET /search?q=<query>&country=us&language=en&type=video&limit=20`
-(1 credit/page). `type` is `video` (default) or `channel` - restricts
-results to one type (video results in `data.video_results`, channel results
-in `data.channel_results`), it does not mix both in one call. Add
+(1 credit/page). `type` is `video` (default, results in
+`data.video_results`) or `channel` (in `data.channel_results`), never both. Add
 `page_token` from a previous response's `data.continuation_token` to fetch
 the next page (works for both types). The bundled `scripts/fetch_search.sh`
 wraps this call.
@@ -308,8 +307,8 @@ instead of asking again. The bundled `scripts/resolve_channel.sh` wraps this cal
 
 **Channel info + latest videos** - `GET /channel/latest?channel=@mkbhd`
 (1 credit per successful call). Full channel metadata (subscribers, description, avatar)
-plus the channel's 15 newest uploads under `videos_sections` - not the
-complete upload history. For that, use channel/videos below. The
+plus the channel's 15 newest uploads under `videos_sections`; for all uploads
+use channel/videos below. The
 bundled `scripts/fetch_channel_latest.sh` wraps this call.
 
 **A channel's About panel** - `GET /channel/about?channel=@mkbhd` (1 credit per
@@ -331,9 +330,8 @@ tell the user to check back in a few days for a trend. The bundled
 
 **All of a channel's uploaded videos** - `GET
 /channel/videos?channel=@mkbhd` (1 credit/page). Provide either `channel`
-(first page) or `continuation` (1 credit/page too - it's still a real
-scrape, not a free re-read). The response's `data.continuation_token`, when
-non-null, is an opaque string - pass it back verbatim as `continuation` to
+(first page) or `continuation` (next pages, same price). The response's
+`data.continuation_token`, when non-null, is an opaque string - pass it back verbatim as `continuation` to
 get the next page; never construct or decode it yourself. `null` means
 there are no more pages. Add `tab=shorts` or `tab=streams` (the Live tab) for
 those lists instead of the uploads, and `sort=popular` or `sort=oldest` for
@@ -388,15 +386,12 @@ channel with no banner. The bundled `scripts/fetch_channel_banner.sh <channel>`
 wraps this call.
 
 **Search within a channel** - `GET
-/channel/search?channel=@mkbhd&q=iphone` (1 credit/page). Same `channel` +
-`q` for the first page, or `continuation` alone for subsequent pages -
-identical opaque-token convention as channel/videos. The bundled
+/channel/search?channel=@mkbhd&q=iphone` (1 credit/page). First page:
+`channel` + `q`; next pages: `continuation` alone, as in channel/videos. The bundled
 `scripts/fetch_channel_search.sh` wraps this call.
 
 **Playlist videos** - `GET /playlist?list=<playlist ID or URL>` (1 credit/page).
-Fully paginated: provide either `list` (first page) or `continuation` (from a
-previous response's `data.continuation_token` - opaque, pass it back
-verbatim, `null` means no more pages). The bundled `scripts/fetch_playlist.sh`
+First page: `list`; next pages: `continuation` alone, as in channel/videos. The bundled `scripts/fetch_playlist.sh`
 wraps this call.
 
 **Caption languages a video offers** - `GET /transcript/languages?v=<video>`
@@ -405,8 +400,7 @@ language or asks what exists, and reuse the answer instead of asking again).
 Returns `data.languages` (each with `language_code`,
 `name`, and `caption_type` `manual` or `auto`) and `data.default_language_code`,
 the language a plain transcript request returns. An empty list means the
-video has captions turned off. Use it before a transcript request when the
-user wants a specific language or asks what languages exist. The bundled
+video has captions turned off. The bundled
 `scripts/fetch_languages.sh <video>` wraps this call.
 
 **Transcripts for many videos at once** - `POST /batch` with JSON
@@ -424,9 +418,8 @@ then submit them in batches of 100. The bundled `scripts/submit_batch.sh`
 
 **Check remaining credit balance** - `GET /credits` (free, 0 credits). Returns
 `plan_credits_left`, `topup_credits_left`, the active `plan`
-(`free`/`monthly`/`yearly`), and `rate_limit_per_minute`. Useful before a
-batch of paginated calls (e.g. paging through a long playlist or channel) to
-confirm there's enough balance rather than discovering a 402 partway through.
+(`free`/`monthly`/`yearly`), and `rate_limit_per_minute`. Check it before
+a long run of paginated calls, so it doesn't stop at a 402 partway through.
 The bundled `scripts/check_credits.sh` wraps this call.
 
 ## Errors
@@ -444,14 +437,13 @@ HTTP status:
 | 404 | `LANGUAGE_NOT_AVAILABLE` | Rare: usually a missing `language` returns the track the video has, so compare `language_code` with `requested_language` |
 | 404 | `JOB_NOT_FOUND` | No AI transcript job with this id for this key's account |
 | 422 | `LIVE_STREAM` / `TOO_LONG` / `AUDIO_UNAVAILABLE` | AI transcript refused: live or upcoming stream, over 4 hours, or the audio can't be read. Not charged |
-| 429 | `RATE_LIMITED` | Too many requests for the key's plan tier - back off, don't hammer it in a retry loop |
+| 429 | `RATE_LIMITED` | Too many requests for the key's plan - back off before retrying |
 | 429 | `UPSTREAM_RATE_LIMITED` | Temporary capacity limit on our side, not the key's plan limit - retry with back-off (no `Retry-After` header). Not charged |
 | 429 | `TOO_MANY_JOBS` | 5 AI transcripts already in progress, or too many failed today - wait for one to finish |
 | 502 | `AI_FAILED` | The AI transcript could not be made; credits were refunded |
 | 503 | `UPSTREAM_UNAVAILABLE` | Temporary problem reaching YouTube - safe to retry after a short delay. Not charged |
 | 504 | `UPSTREAM_TIMEOUT` | YouTube took longer than 25 seconds to answer - safe to retry after a short delay. Not charged |
 
-Report the real `message` field to the user on any error rather than a generic
-"something went wrong" - it's written to be end-user-readable already.
+On any error, give the user the real `message` field: it is written for them.
 
 Full reference (all endpoints, request-limit tiers, pricing): <https://getyoutubetranscript.com/docs>
