@@ -122,6 +122,19 @@ Just install and ask. No config, no code — talk to your agent in plain English
 | **Research a topic** | "Find and summarize the top 5 videos about quantum computing" |
 | **Bulk transcripts** | "Get transcripts for every video in this playlist" |
 
+### A daily digest of the channels you follow
+
+The Claude app can run a prompt on a schedule through the [connector](#claude-app-nothing-to-install). In Claude, open **Scheduled** in the left sidebar, click **New task**, set it to daily, and paste this with your own channels:
+
+```text
+Use GetYouTubeTranscript. List the newest videos from @TED, @veritasium
+and @3blue1brown. For each one published in the past 24 hours, get the
+transcript and write three bullet points with timestamps and a link to
+the video. If there is nothing new, say so in one line.
+```
+
+Set the reading tools to run without asking first. With a tool on **Always ask**, a scheduled run can wait for your answer or finish without it. Scheduled tasks are part of Claude's paid plans and run while your computer is asleep ([Claude Help](https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork)).
+
 ---
 
 ## Getting an API Key: No Browser Required
