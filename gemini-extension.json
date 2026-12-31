@@ -1,0 +1,5 @@
+{
+  "name": "youtube-transcript-skill",
+  "version": "1.3.0",
+  "description": "YouTube transcript skill for Gemini CLI: transcripts, AI transcripts for videos without captions, video search, channels and playlists. Plain API calls with curl, no MCP server. Needs an API key; the skill can set one up in the chat."
+}
