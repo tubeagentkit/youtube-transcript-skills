@@ -190,6 +190,10 @@ The script calls `GET /transcript?v=<VIDEO_ID_OR_URL>&language=en`:
   that instead of the default. Don't guess which languages exist: check with
   `GET /transcript/languages` (below, 1 credit) when it matters, or
   compare `language_code` with `requested_language` in the response.
+- When the video is in another language (its title usually shows it), pass that
+  language, e.g. `ja`: `en` can return YouTube's automatic English captions,
+  which are a translation of what was said. If you only have that English text,
+  say it is a translation before you quote it as the speaker's words.
 - `timestamps=true` is optional (with the script, pass the word `timestamps` as
   the third argument): add it when the user wants timestamps, wants
   to find or quote where something is said, or wants chapters or a timeline.
